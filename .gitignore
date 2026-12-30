@@ -1,0 +1,53 @@
+# CMake & C++ build directories / compiled binaries
+build/
+build_*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.pyd
+*.dll
+*.dylib
+*.exp
+*.ilk
+*.pdb
+
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+.eggs/
+
+# Virtual environments & IDEs
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Point cloud datasets & transient scratch artifacts
+data/
+caches/
+outputs/
+*.las
+*.laz
+*.ply
+*.pcd
+*.npz
+
+# Test & coverage caches
+.pytest_cache/
+.test-tmp/
+.coverage
+
+# Explicitly keep benchmark metrics & rendered visual assets tracked
+!benchmarks/*.json
+!assets/*.png

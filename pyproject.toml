@@ -1,0 +1,40 @@
+[build-system]
+requires = ["scikit-build-core>=0.8", "pybind11>=2.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pc-geo-ops"
+version = "0.1.0"
+description = "High-performance C++17 / OpenMP / Eigen / PyBind11 3D point cloud geometry operators with zero-copy NumPy interoperability."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Yihui Dai" }
+]
+dependencies = [
+    "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.4",
+]
+bench = [
+    "scipy>=1.10",
+    "open3d>=0.18",
+    "matplotlib>=3.7",
+]
+
+[tool.scikit-build]
+minimum-version = "0.8"
+cmake.build-type = "Release"
+wheel.packages = ["python/pc_geo_ops"]
+
+[tool.scikit-build.cmake.define]
+PC_GEO_OPS_BUILD_PYTHON = "ON"
+PC_GEO_OPS_BUILD_TESTS = "OFF"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
